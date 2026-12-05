@@ -1,0 +1,66 @@
+@font-face {
+    font-family: Montserrat;
+    src: url('./assets/fonts/Montserrat-Regular.ttf');
+}
+
+@font-face {
+    font-family: MontserratBold;
+    src: url('./assets/fonts/Montserrat-Bold.ttf');
+}
+
+:root {
+    --title: Montserrat;
+    --titleBold: MontserratBold;
+    --white: #F2F9FF;
+    --blue: #0070C0;
+    --pointer: url("./assets/cur/linkcur.png") 0 0, auto;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all .3s;
+    cursor: url("./assets/cur/normalcur.png") 0 0, auto;
+}
+
+body {
+    background-color: var(--white);
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+    border-radius: 20px;
+}
+
+.hop_transition {
+    transition: transform 600ms linear(
+        0, 0.016 0.5%, 0.06 1%,
+        0.226 2%, 1.116 5.4%,
+        1.375 6.6%, 1.527 7.7%,
+        1.565 8.2%, 1.581 9.3%,
+        1.458 10.9%, 0.937 14.3%,
+        0.784 15.5%, 0.693 16.6%,
+        0.729 19.8%, 1.042 42.4%,
+        0.979 50.9%, 1.013 59.9%,
+        0.986 71.2%, 1
+    );
+}
