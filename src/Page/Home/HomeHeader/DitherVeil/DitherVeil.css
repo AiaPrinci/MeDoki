@@ -1,0 +1,6 @@
+.dither-veil {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}

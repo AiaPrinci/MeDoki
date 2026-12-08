@@ -8,7 +8,9 @@ const Home = () => {
             <div style={{width: '100%', position: 'absolute', zIndex: '-1', height: '100vh'}}>
                 <DarkVeil />
             </div>
-            <HomeHeader />
+            <div className='HomePage'>
+                <HomeHeader />
+            </div>
         </>
     );
 };

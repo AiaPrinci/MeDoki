@@ -8,11 +8,25 @@
     src: url('./assets/fonts/Montserrat-Bold.ttf');
 }
 
+@font-face {
+    font-family: SpaceGrotesk;
+    src: url('./assets/fonts/SpaceGrotesk-Regular.ttf');
+}
+
+@font-face {
+    font-family: VictorMono;
+    src: url('./assets/fonts/VictorMono-Regular.ttf');
+}
+
 :root {
     --title: Montserrat;
     --titleBold: MontserratBold;
+    --font: SpaceGrotesk;
+    --code: VictorMono;
     --white: #F2F9FF;
     --blue: #0070C0;
+    --glass-blue: #0070c086;
+    --glass: rgba(255, 255, 255, 0.08);
     --pointer: url("./assets/cur/linkcur.png") 0 0, auto;
 }
 
@@ -21,11 +35,16 @@
     padding: 0;
     box-sizing: border-box;
     transition: all .3s;
-    cursor: url("./assets/cur/normalcur.png") 0 0, auto;
 }
 
 body {
     background-color: var(--white);
+    cursor: url("./assets/cur/normalcur.png") 0 0, auto;
+}
+
+::selection {
+    background-color: var(--blue);
+    color: var(--white);
 }
 
 ul {
@@ -47,8 +66,6 @@ a {
     box-shadow:
         0 8px 32px rgba(0, 0, 0, 0.1),
         inset 0 1px 1px rgba(255, 255, 255, 0.2);
-
-    border-radius: 20px;
 }
 
 .hop_transition {
