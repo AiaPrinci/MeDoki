@@ -14,12 +14,12 @@ const HomeHeader = () => {
                         <div className='inner_home_btn'>Get Started</div>
                     </div>
                 </div>
-                <div style={{ height: '600px', position: 'relative' }}>
+                <div style={{filter: 'drop-shadow(5px 5px 10px #0000008c)', height: '600px', position: 'relative' }}>
                     <DitherVeil
                         src={medic}
                         pattern="floyd"
                         pixelSize={0}
-                        inkColor="#01010100"
+                        inkColor="#92929254"
                         paperColor="#f4f1ea"
                         revealRadius={200}
                         softness={0.6}
@@ -27,8 +27,8 @@ const HomeHeader = () => {
                         fit="contain"
                         rimColor="#a78bfa"
                         palette="duotone"
-                        levels={6}
-                        contrast={0.9}
+                        levels={2}
+                        contrast={1.15}
                         brightness={0}
                         rim={0}
                         reverse={false}
