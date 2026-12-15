@@ -46,7 +46,8 @@ header {
     gap: 10px;
 }
 .header_list li {
-    font-family: var(--titleBold);
+    font-family: var(--font);
+    font-weight: bold;
     color: #000;
     transition: all .1s;
     cursor: var(--pointer);

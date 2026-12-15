@@ -13,16 +13,10 @@
     src: url('./assets/fonts/SpaceGrotesk-Regular.ttf');
 }
 
-@font-face {
-    font-family: VictorMono;
-    src: url('./assets/fonts/VictorMono-Regular.ttf');
-}
-
 :root {
     --title: Montserrat;
     --titleBold: MontserratBold;
     --font: SpaceGrotesk;
-    --code: VictorMono;
     --white: #F2F9FF;
     --blue: #0070C0;
     --glass-blue: #0070c086;
