@@ -2,8 +2,30 @@ import './style.css';
 
 const HowItWorks = () => {
     return (
-        <div>
-            
+        <div className='HowItWorks'>
+            <div className='title_btn glass'>
+                <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M11 3L12.6 8.4L18 10L12.6 11.6L11 17L9.4 11.6L4 10L9.4 8.4L11 3Z"
+                        fill="#0070C0"
+                    />
+                    <path
+                        d="M18.5 14L19.3 16.7L22 17.5L19.3 18.3L18.5 21L17.7 18.3L15 17.5L17.7 16.7L18.5 14Z"
+                        fill="#0070C0"
+                        fillOpacity="0.65"
+                    />
+                </svg>
+                Simple & Safe Process
+            </div>
+            <h2 className='HowItWorks_title'>From symptoms to safe options <span>in seconds</span>.</h2>
+            <p className='HowItWroks_text'>Built to take the guesswork out of over-the-counter relief with clear ingredient breakdowns and safety checks.</p>
         </div>
     );
 };
