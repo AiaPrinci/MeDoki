@@ -38,22 +38,50 @@
     padding: 2px 10px;
     font-family: var(--font);
     border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 
-.inner_home_btn {
-    width: fit-content;
-    padding: 10px 25px;
-    border-radius: 10px;
-    font-family: var(--title);
-    cursor: var(--pointer);
-    background-color: var(--blue);
-    color: var(--white);
-    font-weight: bold;
-    transition: all .3s;
-    border: 1px solid var(--white);
-    font-size: 18px;
+.inner_home_text_input_container {
+    padding: 6px 6px 6px 18px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.inner_home_btn:hover {
-    background-color: var(--glass);
-    color: #000;
+.inner_home_text_input_container:focus-within {
+    border-color: var(--blue);
+}
+.inner_home_input {
+    width: 100%;
+    background: transparent;
+    outline: none;
+    border: none;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 400;
+}
+.inner_home_input::placeholder {
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 400;
+}
+.inner_home_input_btn {
+    padding: 8px 15px;
+    white-space: nowrap;
+    width: fit-content;
+    color: var(--white);
+    background-color: var(--blue);
+    cursor: var(--pointer);
+    border-radius: 8px;
+    font-family: var(--font);
+}
+.inner_home_input_btn p {
+    font-size: 15px;
+}
+.search_icon {
+    color: #94A3B8;
+    flex-shrink: 0;
 }

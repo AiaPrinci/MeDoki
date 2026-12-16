@@ -9,14 +9,14 @@
 }
 
 @font-face {
-    font-family: SpaceGrotesk;
-    src: url('./assets/fonts/SpaceGrotesk-Regular.ttf');
+    font-family: Inter;
+    src: url('./assets/fonts/Inter_18pt-Regular.ttf');
 }
 
 :root {
     --title: Montserrat;
     --titleBold: MontserratBold;
-    --font: SpaceGrotesk;
+    --font: Inter;
     --white: #F2F9FF;
     --blue: #0070C0;
     --glass-blue: #0070c086;

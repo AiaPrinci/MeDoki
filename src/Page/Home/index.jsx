@@ -1,6 +1,7 @@
 import './style.css';
 import HomeHeader from './HomeHeader';
 import DarkVeil from './animation/background';
+import HowItWorks from './HowItWorks'
 
 const Home = () => {
     return (
@@ -10,6 +11,7 @@ const Home = () => {
             </div>
             <div className='HomePage'>
                 <HomeHeader />
+                <HowItWorks />
             </div>
         </>
     );

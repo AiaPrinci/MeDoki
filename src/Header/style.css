@@ -43,11 +43,10 @@ header {
 
 .header_list {
     display: flex;
-    gap: 10px;
+    gap: 20px;
 }
 .header_list li {
     font-family: var(--font);
-    font-weight: bold;
     color: #000;
     transition: all .1s;
     cursor: var(--pointer);
@@ -55,4 +54,32 @@ header {
 }
 .header_list li:hover {
     color: var(--blue)
+}
+
+.header_registration_container {
+    display: flex;
+    gap: 10px;
+}
+.header_registration_container .logIn_btn, .signUp_btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #00000030;
+    cursor: var(--pointer);
+    font-family: var(--font);
+}
+.logIn_btn {
+    background-color: var(--white);
+}
+.signUp_btn {
+    background-color: var(--blue);
+    color: var(--white);
+}
+.header_registration_container .logIn_btn:hover, .signUp_btn:hover {
+    background: rgba(255, 255, 255, 0.353);
+
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #000;
 }
