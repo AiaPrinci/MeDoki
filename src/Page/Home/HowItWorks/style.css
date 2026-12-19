@@ -24,3 +24,28 @@
     max-width: 640px;
     text-align: center;
 }
+
+.HowItWorks_cards_container {
+    display: flex;
+    gap: 20px;
+}
+.HowItWorks_cards {
+    background-color: #fff;
+    border-radius: 18px;
+    box-shadow: 5px 5px 5px #00000024;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+.HowItWorks_cards_header_container {
+    display: flex;
+    gap: 10px;
+}
+.HowItWorks_cards_num {
+    background-color: var(--blue);
+    padding: 5px;
+    border-radius: 5px;
+    font-family: var(--font);
+    color: var(--white);
+}

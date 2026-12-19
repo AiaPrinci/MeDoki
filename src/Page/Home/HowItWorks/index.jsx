@@ -1,6 +1,28 @@
 import './style.css';
 
 const HowItWorks = () => {
+
+    const cards = [
+        {
+            num: '01',
+            header: 'Multi-symptom search',
+            title: 'Enter Your Symptoms',
+            text: '',
+        },
+        {
+            num: '02',
+            header: 'Interaction guard',
+            title: 'Check Ingredients & Safety',
+            text: '',
+        },
+        {
+            num: '03',
+            header: 'Doctor-escalation cues',
+            title: 'Compare & Consult',
+            text: '',
+        }
+    ];
+
     return (
         <div className='HowItWorks'>
             <div className='title_btn glass'>
@@ -26,6 +48,20 @@ const HowItWorks = () => {
             </div>
             <h2 className='HowItWorks_title'>From symptoms to safe options <span>in seconds</span>.</h2>
             <p className='HowItWroks_text'>Built to take the guesswork out of over-the-counter relief with clear ingredient breakdowns and safety checks.</p>
+            <div className='HowItWorks_cards_container'>
+                {cards.map((card) => (
+                    <div className='HowItWorks_cards'>
+                        <div className='HowItWorks_cards_header_container'>
+                            <p className='HowItWorks_cards_num'>{card.num}</p>
+                            <p>{card.header}</p>
+                        </div>
+                        <div>
+                            <h3>{card.title}</h3>
+                            <p>{card.text}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
         </div>
     );
 };
