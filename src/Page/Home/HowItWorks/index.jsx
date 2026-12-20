@@ -7,19 +7,19 @@ const HowItWorks = () => {
             num: '01',
             header: 'Multi-symptom search',
             title: 'Enter Your Symptoms',
-            text: '',
+            text: 'Type what you are feeling—like headache, sore throat, or seasonal allergies—and select age group or preferred dosage form.',
         },
         {
             num: '02',
             header: 'Interaction guard',
             title: 'Check Ingredients & Safety',
-            text: '',
+            text: 'Compare active ingredients side-by-side and spot overlapping compounds, drowsiness alerts, or potential interactions automatically.',
         },
         {
             num: '03',
             header: 'Doctor-escalation cues',
             title: 'Compare & Consult',
-            text: '',
+            text: 'Get plain-language dosage guidance, OTC alternatives, and clear signs on when symptoms require seeing a physician.',
         }
     ];
 
@@ -53,11 +53,11 @@ const HowItWorks = () => {
                     <div className='HowItWorks_cards'>
                         <div className='HowItWorks_cards_header_container'>
                             <p className='HowItWorks_cards_num'>{card.num}</p>
-                            <p>{card.header}</p>
+                            <p className='HowItWorks_cards_header'>{card.header}</p>
                         </div>
-                        <div>
-                            <h3>{card.title}</h3>
-                            <p>{card.text}</p>
+                        <div className='HowItWorks_cards_title_container'>
+                            <h3 className='HowItWorks_cards_title'>{card.title}</h3>
+                            <p className='HowItWorks_cards_text'>{card.text}</p>
                         </div>
                     </div>
                 ))}

@@ -32,7 +32,7 @@
 .HowItWorks_cards {
     background-color: #fff;
     border-radius: 18px;
-    box-shadow: 5px 5px 5px #00000024;
+    box-shadow: 0px 0px 5px #00000024;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -41,11 +41,41 @@
 .HowItWorks_cards_header_container {
     display: flex;
     gap: 10px;
+    align-items: center;
 }
 .HowItWorks_cards_num {
     background-color: var(--blue);
-    padding: 5px;
     border-radius: 5px;
     font-family: var(--font);
     color: var(--white);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.HowItWorks_cards_header {
+    font-family: var(--font);
+    color: var(--blue);
+    background-color: #0070c021;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.HowItWorks_cards_title_container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.HowItWorks_cards_title {
+    font-size: 22px;
+    font-family: var(--titleBold);
+}
+.HowItWorks_cards_text {
+    font-family: var(--font);
+    width: 400px;
+    font-family: 12px;
 }
