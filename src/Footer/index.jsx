@@ -18,7 +18,7 @@ const Footer = () => {
 
     return (
         <footer>
-            <div className='footer_inner'>
+            <div className='footer_inner glass'>
                 <div className='footer_title_side_container'>
                     <div>
                         <h2>Me<span>Doki</span></h2>
@@ -27,7 +27,7 @@ const Footer = () => {
                     <div className='socials_footer_icons_container'>
                         {socials.map((social) => (
                             <Link to={social.link} target='_blank'>
-                                <div className='social_footer_icon glass'>
+                                <div className='social_footer_icon'>
                                     <img src={social.src} width="32" alt="" />
                                 </div>
                             </Link>
