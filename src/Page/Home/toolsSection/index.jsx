@@ -1,4 +1,5 @@
 import './style.css';
+import Magnet from '@/Magnet/Magndet';
 
 const Tools = () => {
 
@@ -28,18 +29,24 @@ const Tools = () => {
             desc: "Browse trusted educational guides for cold & flu, allergies, pediatric care, and more.",
             link: "medoki/health-library",
         },
-    ]
+    ];
 
     return (
         <div className='tools'>
             <div className='tools_title_container'>
-                <div>
-                    <h2>Get Started in seconds</h2>
-                    <p>Explore symptoms, find verified medication options, and make informed health decisions with MeDoki.</p>
-                </div>
-                <div className='tools_title_btns_container'>
-                    <div className='tools_title_btn' id='ttb1'>Get Started</div>
-                    <div className='tools_title_btn glass' id='ttb2'>Browse Guides</div>
+                <div className='tools_title_inner_container'>
+                    <div>
+                        <h2>Get Started <span>in seconds</span>.</h2>
+                        <p>Explore symptoms, find verified medication options, and make informed health decisions with MeDoki.</p>
+                    </div>
+                    <div className='tools_title_btns_container'>
+                        <Magnet padding={100} magnetStrength={2}>
+                            <button className='tools_title_btn' id='ttb1'>Get Started</button>
+                        </Magnet>
+                        <Magnet padding={100} magnetStrength={2}>
+                            <button className='tools_title_btn glass' id='ttb2'>Browse Guides</button>
+                        </Magnet>
+                    </div>
                 </div>
             </div>
             <ul className='tools_cards_container'>

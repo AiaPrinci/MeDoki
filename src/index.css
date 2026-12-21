@@ -22,6 +22,9 @@
     --glass-blue: #0070c086;
     --glass: rgba(255, 255, 255, 0.08);
     --pointer: url("./assets/cur/linkcur.png") 0 0, auto;
+    --grab: url("./assets/cur/grabcur.png") 0 0, auto;
+    --h1: 64px;
+    --h2: 38px;
 }
 
 * {
@@ -51,7 +54,7 @@ a {
 }
 
 .glass {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.051);
 
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);

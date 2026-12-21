@@ -16,7 +16,7 @@
 
 .home_title {
     font-family: var(--titleBold);
-    font-size: 64px;
+    font-size: var(--h1);
 }
 .home_title span {
     color: var(--blue);

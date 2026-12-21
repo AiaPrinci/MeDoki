@@ -2,7 +2,10 @@ import './style.css';
 import HomeHeader from './HomeHeader';
 import DarkVeil from './animation/background';
 import HowItWorks from './HowItWorks';
-import Tools from './tools';
+import Tools from './toolsSection';
+import HelpSection from './HelpSection';
+import Slider from './slider';
+import CustomText from './techText';
 
 const Home = () => {
     return (
@@ -12,8 +15,11 @@ const Home = () => {
             </div>
             <div className='HomePage'>
                 <HomeHeader />
+                <Slider />
                 <HowItWorks />
                 <Tools />
+                <HelpSection />
+                <CustomText />
             </div>
         </>
     );
