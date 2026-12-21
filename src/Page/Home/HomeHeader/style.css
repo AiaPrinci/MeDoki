@@ -67,6 +67,7 @@
     cursor: var(--pointer);
     border-radius: 8px;
     font-family: var(--font);
+    font-weight: bold;
 }
 .inner_home_input_btn p {
     font-size: 15px;
