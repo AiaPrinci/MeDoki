@@ -26,6 +26,27 @@ footer::after {
     background: rgba(64, 210, 215, .40);
 }
 
+.footer_name {
+    color: var(--blue);
+    position: relative;
+    display: inline-block;
+}
+.footer_name::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background-color: currentColor;
+    transition: width .3s ease;
+}
+
+.footer_name:hover::after, 
+.footer_name:focus-visible::after {
+    width: 100%;
+}
+
 .footer_inner {
     width: 100%;
     height: 100%;

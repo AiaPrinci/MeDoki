@@ -35,6 +35,7 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
+            <p style={{width: "100%", maxWidth: "1260px", margin: "0 auto", fontFamily: "var(--font)"}}>This website is created by: <Link to="https://davitjimsheleishvili.netlify.app/" target='_blank'  className='footer_name'>Davit Jimsheleishvili</Link></p>
         </footer>
     );
 };
