@@ -2,6 +2,7 @@ import './style.css';
 import DitherVeil from './DitherVeil/DitherVeil';
 import medic from '@/assets/images/medic.png';
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 
 const HomeHeader = () => {
     return (
@@ -51,9 +52,11 @@ const HomeHeader = () => {
                             className='inner_home_input'
                             placeholder='Search symptoms, e.g. cough, headache, mild fever...'
                         />
-                        <div className='inner_home_input_btn'>
-                            Explore Options
-                        </div>
+                        <Link to='/medoki'>
+                            <div className='inner_home_input_btn'>
+                                Explore Options
+                            </div>
+                        </Link>
                     </div>
                 </div>
                 <div style={{filter: 'drop-shadow(5px 5px 10px #0000008c)', height: '600px', position: 'relative' }}>

@@ -1,7 +1,7 @@
 .MeDoki {
     width: 100%;
     height: auto;
-    padding-top: 80px;
+    padding-top: 100px;
 }
 
 .MeDoki_inner {
@@ -9,5 +9,303 @@
     height: 100%;
     max-width: 1260px;
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
 }
 
+.MeDoki_iner_title_container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.MeDoki_inner_title {
+    font-size: var(--h2);
+    font-family: var(--titleBold);
+    text-align: center;
+}
+.MeDoki_inner_title span {
+    color: var(--blue);
+}
+.MeDoki_iner_title_container p {
+    font-family: var(--font);
+}
+
+.MeDoki_app_container {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 20px;
+    gap: 20px;
+}
+.MeDoki_app_container h3 {
+    font-family: var(--titleBold);
+    font-size: var(--h3);
+}
+.MeDoki_app_container h3 span {
+    color: var(--blue);
+}
+.MeDoki_app_container p {
+    font-family: var(--font);
+}
+
+.MeDoki_app_tabs_container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.MeDoki_app_tab {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    padding: 10px 0px;
+}
+.MeDoki_app_tab p {
+    font-family: var(--font);
+    color: var(--blue);
+}
+
+.symptoms_container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.MeDoki_search_input_container {
+    padding: 10px 10px 10px 18px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.MeDoki_search_input_container:focus-within {
+    border-color: var(--blue);
+}
+
+.symptoms_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.symptom_box {
+    width: 100%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0px;
+    border-radius: 20px;
+    font-family: var(--font);
+    cursor: var(--pointer);
+}
+.symptom_box:hover {
+    scale: 1.05;
+}
+.symptom_box:active {
+    scale: .95;
+}
+.symptom_box p {
+    user-select: none;
+}
+
+.MeDoki_continue_btn {
+    width: fit-content;
+    padding: 10px 25px;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    cursor: var(--pointer);
+    background-color: var(--blue);
+    color: var(--white);
+    font-family: var(--font);
+    font-weight: bold;
+    font-size: 18px;
+}
+.MeDoki_continue_btn:hover {
+    background: rgba(255, 255, 255, 0.051);
+
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    color: #000;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.details h3 span {
+    color: var(--blue);
+}
+
+.details_btns {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+}
+.detail_btn {
+    width: 100%;
+    font-family: var(--font);
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0px;
+    border-radius: 10px;
+    cursor: var(--pointer);
+}
+.detail_btn:hover {
+    scale: 1.05;
+}
+.detail_btn:active {
+    scale: .95;
+}
+
+.warningsigns {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.warningsigns p {
+    font-family: var(--font);
+}
+.warningsigns_container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.warningsign {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: var(--pointer);
+}
+.warningsign:hover {
+    scale: 1.01;
+}
+.warningsign:active {
+    scale: .99;
+}
+/* added for pain slider, checkbox and results */
+.MeDoki_continue_btn:disabled {
+    opacity: .5;
+    pointer-events: none;
+}
+.pain_label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--font);
+}
+.pain_label strong {
+    color: var(--blue);
+}
+.notice {
+    background: #FFF4DC;
+    color: #000;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: var(--font);
+}
+.risk_label {
+    display: flex;
+    gap: 12px;
+    cursor: var(--pointer);
+}
+.emergency_alert {
+    background: #B3261E;
+    color: #fff;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: var(--font);
+    font-weight: bold;
+}
+.results,
+.medicines,
+.medicine_card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-family: var(--font);
+}
+.result_card {
+    border: 2px solid var(--blue);
+    border-radius: 20px;
+    padding: 20px;
+}
+.result_card strong {
+    font-size: 26px;
+}
+.result_card.urgent {
+    border-color: #B3261E;
+    background: #FFE5E3;
+    color: #000;
+}
+.result_scale {
+    display: flex;
+    gap: 6px;
+    text-align: center;
+    font-size: 13px;
+}
+.result_scale div {
+    flex: 1;
+    border-top: 8px solid #d5e3f0;
+    padding-top: 6px;
+}
+.result_scale div.active {
+    border-color: var(--blue);
+}
+.result_scale div.active.urgent {
+    border-color: #B3261E;
+}
+.causes_btn {
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: var(--pointer);
+    font-family: var(--font);
+}
+.medicines_header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.medicines_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+.medicine_card {
+    padding: 16px;
+    border-radius: 20px;
+}
+.medicine_card p {
+    flex: 1;
+}
+.medicine_actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.remove_btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    cursor: var(--pointer);
+}

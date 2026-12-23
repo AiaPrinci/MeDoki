@@ -1,0 +1,26 @@
+[
+    {
+        "name": "Fever",
+        "id": "01"
+    },
+    {
+        "name": "Cough",
+        "id": "02"
+    },
+    {
+        "name": "Headache",
+        "id": "03"
+    },
+    {
+        "name": "Sore throat",
+        "id": "04"
+    },
+    {
+        "name": "Stomach pain",
+        "id": "05"
+    },
+    {
+        "name": "Nausea",
+        "id": "06"
+    }
+]
