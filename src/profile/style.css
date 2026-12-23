@@ -1,0 +1,176 @@
+.profile {
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.profile_title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.profile_title p {
+    margin-top: -20px;
+    font-family: var(--font);
+}
+
+.profile_inner {
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.user_aside {
+    padding: 20px;
+    border-radius: 20px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+.user_aside p {
+    font-family: var(--font);
+}
+.user_aside_user_name {
+    font-size: 20px;
+    font-weight: bold;
+}
+.user_aside_user_email {
+    font-size: 14px;
+}
+.user_icon {
+    width: 128px;
+    border-radius: 50%;
+}
+.logout_btn {
+    background-color: var(--white);
+    border: 1px solid #ff0000;
+    font-family: var(--font);
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 10px 0px;
+    width: 300px;
+    color: #ff0000;
+    cursor: var(--pointer);
+}
+
+.user_info {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.username_change_form {
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.username_change_form p {
+    font-family: var(--font);
+}
+.username_change_form h3 {
+    font-size: var(--h3);
+    font-family: var(--titleBold);
+}
+.username_change_form h3 span {
+    color: var(--blue);
+}
+
+.username_change_container {
+    position: relative;
+    flex: 1;
+    padding: 0px 10px;
+    border-radius: 10px;
+}
+.username_change_container label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0000008c;
+    font-size: 16px;
+    font-family: var(--font);
+    transition: top .2s, font-size .2s, color .2s;
+    cursor: text;
+    user-select: none;
+}
+
+.username_input {
+    width: 100%;
+    background: none;
+    outline: none;
+    border: none;
+    font-family: var(--font);
+    padding: 15px 0px;
+    padding-bottom: 10px;
+    font-size: 16px;
+}
+
+.username_input:focus + label,
+.username_input:not(:placeholder-shown) + label,
+.username_input:autofill + label {
+    top: 8px;
+    font-size: 12px;
+    color: var(--blue);
+}
+
+.username_save_btn {
+    width: 100%;
+    background-color: var(--blue);
+    border: 1px solid var(--blue);
+    outline: none;
+    color: var(--white);
+    font-size: 16px;
+    font-family: var(--font);
+    font-weight: bold;
+    padding: 10px 0px;
+    border-radius: 10px;
+    cursor: var(--pointer);
+}
+.username_save_btn:hover {
+    background: rgba(255, 255, 255, 0.051);
+
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    color: #000;
+}
+
+.user_credential_change_container {
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.user_credential_change_container h3 {
+    font-size: var(--h3);
+    font-family: var(--titleBold);
+}
+.user_credential_change_container p {
+    font-family: var(--font);
+}
+.change_credential_btn {
+    height: fit-content;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--blue);
+    background-color: var(--white);
+    color: var(--blue);
+    cursor: var(--pointer);
+}

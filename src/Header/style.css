@@ -69,6 +69,7 @@ header {
 }
 .logIn_btn {
     background-color: var(--white);
+    color: #000;
 }
 .signUp_btn {
     background-color: var(--blue);

@@ -1,5 +1,6 @@
 import './style.css';
-import Magnet from '@/Magnet/Magndet';
+import Magnet from '@/Magnet/Magnet';
+import { Link } from 'react-router-dom';
 
 const Tools = () => {
 
@@ -41,7 +42,9 @@ const Tools = () => {
                     </div>
                     <div className='tools_title_btns_container'>
                         <Magnet padding={100} magnetStrength={2}>
-                            <button className='tools_title_btn' id='ttb1'>Get Started</button>
+                            <Link to='/medoki'>
+                                <button className='tools_title_btn' id='ttb1'>Get Started</button>
+                            </Link>
                         </Magnet>
                         <Magnet padding={100} magnetStrength={2}>
                             <button className='tools_title_btn glass' id='ttb2'>Browse Guides</button>

@@ -1,5 +1,5 @@
 import './style.css';
-import Magnet from '@/Magnet/Magndet';
+import Magnet from '@/Magnet/Magnet';
 
 const HelpSection = () => {
     return (

@@ -73,7 +73,7 @@
     gap: 5px;
 }
 .HowItWorks_cards_title {
-    font-size: 22px;
+    font-size: var(--h3);
     font-family: var(--titleBold);
 }
 .HowItWorks_cards_text {

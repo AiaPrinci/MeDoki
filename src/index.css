@@ -25,6 +25,7 @@
     --grab: url("./assets/cur/grabcur.png") 0 0, auto;
     --h1: 64px;
     --h2: 38px;
+    --h3: 22px;
 }
 
 * {

@@ -1,9 +1,14 @@
 import './style.css';
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from '../firebase-config';
 
 const Header = () => {
     const [scroll, setScroll] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(
+        () => localStorage.getItem('isLoggedIn') === 'true'
+    );
 
     useEffect(() => {
         let lastScrollY = window.scrollY;
@@ -24,6 +29,11 @@ const Header = () => {
 
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
+
+    useEffect(() => onAuthStateChanged(auth, (user) => {
+        setIsLoggedIn(!!user);
+        localStorage.setItem('isLoggedIn', String(!!user));
+    }), []);
     
     const list = [
         {
@@ -56,12 +66,33 @@ const Header = () => {
                     </ul>
                 </nav>
                 <div className='header_registration_container'>
-                    <div className='logIn_btn'>
-                        <p>Log In</p>
-                    </div>
-                    <div className='signUp_btn'>
-                        <p>Get Started</p>
-                    </div>
+                    {isLoggedIn ? (
+                        <>
+                            <Link to="/profile">
+                                <div className='logIn_btn'>
+                                    <p>Profile</p>
+                                </div>
+                            </Link>
+                            <Link to="/medoki">
+                                <div className='signUp_btn'>
+                                    <p>Go to app</p>
+                                </div>
+                            </Link>
+                        </>
+                    ) : (
+                        <>
+                            <Link to="/login">
+                                <div className='logIn_btn'>
+                                    <p>Log In</p>
+                                </div>
+                            </Link>
+                            <Link to="/medoki">
+                                <div className='signUp_btn'>
+                                    <p>Get Started</p>
+                                </div>
+                            </Link>
+                        </>
+                    )}
                 </div>
             </div>
         </header>
