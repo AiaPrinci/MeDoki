@@ -81,3 +81,21 @@
     width: 100%;
     font-family: 12px;
 }
+
+@media only screen and (max-width: 1290px) {
+    .HowItWorks {
+        padding: 0px 20px;
+    }
+    .HowItWorks_title {
+        width: fit-content;
+    }
+}
+
+@media only screen and (max-width: 769px) {
+    .HowItWorks_cards_container {
+        flex-direction: column;
+    }
+    .HowItWorks_title {
+        font-size: 32px;
+    }
+}

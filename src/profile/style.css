@@ -174,3 +174,21 @@
     color: var(--blue);
     cursor: var(--pointer);
 }
+
+@media only screen and (max-width: 1290px) {
+    .profile_inner {
+        padding: 0px 20px;
+    }
+}
+
+@media only screen and (max-width: 769px) {
+    .profile_title p {
+        text-align: center;
+    }
+    .profile_inner {
+        flex-direction: column;
+    }
+    .logout_btn {
+        width: 100%;
+    }
+}

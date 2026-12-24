@@ -47,7 +47,7 @@ const Header = () => {
         },
         {
             text: "AboutUs",
-            link: "/about"
+            link: "/"
         }
     ];
 

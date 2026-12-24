@@ -141,7 +141,7 @@ header {
     background: rgba(255, 255, 255, 0.358)
 }
 
-@media only screen and (max-width: 1281px) {
+@media only screen and (max-width: 1290px) {
     .header {
         margin: 0 20px;
     }
@@ -153,5 +153,33 @@ header {
     }
     .burger_menu {
         display: flex;
+    }
+}
+
+@media only screen and (max-width: 441px) {
+    .header_title {
+        font-size: 24px;
+    }
+    .header_registration_container {
+        gap: 5px;
+    }
+    .logIn_btn {
+        font-size: 12px;
+    }
+    .signUp_btn {
+        font-size: 12px;
+    }
+    .burger_menu {
+        width: 24px;
+        gap: 4px;
+    }
+    .burger_menu_line.open:nth-child(1) {
+        transform: rotate(45deg) translate(4px, 5px);
+    }
+    .burger_menu_line.open:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -7px);
+    }
+    .burger_menu_dropdown {
+        top: 70px;
     }
 }

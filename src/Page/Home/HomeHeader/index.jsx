@@ -59,7 +59,7 @@ const HomeHeader = () => {
                         </Link>
                     </div>
                 </div>
-                <div style={{filter: 'drop-shadow(5px 5px 10px #0000008c)', height: '600px', position: 'relative' }}>
+                <div className='home_header_ditherveil' style={{filter: 'drop-shadow(5px 5px 10px #0000008c)', height: '600px', position: 'relative' }}>
                     <DitherVeil
                         src={medic}
                         pattern="floyd"

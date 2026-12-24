@@ -55,6 +55,15 @@ const LogIn = () => {
                     <p style={{fontFamily: "var(--font)"}}>{message}</p>
                     <button className='registration_btn'>Log In</button>
                     <p className='form_footer_text'>Don't have an account? <Link to="/signup">Create account</Link></p>
+                    <Link className='home_page_responsive_btn_parent' to="/">
+                        <div className='home_page_responsive_btn glass'>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0070C0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 11l9-8 9 8"/>
+                                <path d="M5 9.5V21h14V9.5"/>
+                                <path d="M9 21v-7h6v7"/>
+                            </svg>
+                        </div>
+                    </Link>
                 </form>
             </div>
         </div>

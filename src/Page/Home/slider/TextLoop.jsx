@@ -1,37 +1,41 @@
 'use client';
-
+ 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import grabbing from '../../../assets/cur/grabbingcur.png';
-
+ 
 import './TextLoop.css';
-
-const VIEW_W = 1200;
-const VIEW_H = 200;
-const CX = VIEW_W / 2;
-const CY = VIEW_H / 2;
+ 
 const EDGE_PAD = 6;
 const FADE_STEPS = 8;
 const MAX_FLING = 2600;
 const MAX_BOOST = 1600;
-
+ 
+// Next.js imports images as objects ({ src }), Vite/CRA as strings
+const grabbingUrl = typeof grabbing === 'string' ? grabbing : grabbing.src;
+ 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
-
+ 
 const smootherstep = t => t * t * t * (t * (t * 6 - 15) + 10);
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const wrap = (v, length) => ((v % length) + length) % length;
-
-const circleRadius = (curviness, ribbonWidth) =>
-  Math.min(90 + Math.max(0, curviness) * 0.95, Math.max(20, CY - Math.max(0, ribbonWidth) / 2 - EDGE_PAD));
-
-const buildPath = (shape, curviness, ribbonWidth, mirrored = false) => {
+ 
+const circleRadius = (curviness, ribbonWidth, viewHeight) =>
+  Math.min(
+    90 + Math.max(0, curviness) * 0.95,
+    Math.max(20, viewHeight / 2 - Math.max(0, ribbonWidth) / 2 - EDGE_PAD)
+  );
+ 
+const buildPath = (shape, curviness, ribbonWidth, viewWidth, viewHeight, mirrored = false) => {
+  const CX = viewWidth / 2;
+  const CY = viewHeight / 2;
   const c = Math.max(0, curviness);
   const room = Math.max(20, CY - Math.max(0, ribbonWidth) / 2 - EDGE_PAD);
   const flip = mirrored ? -1 : 1;
-
+ 
   switch (shape) {
     case 'circle': {
-      const r = circleRadius(curviness, ribbonWidth);
+      const r = circleRadius(curviness, ribbonWidth, viewHeight);
       if (mirrored) {
         const rx = r * 1.22;
         const ry = r * 0.42;
@@ -53,18 +57,20 @@ const buildPath = (shape, curviness, ribbonWidth, mirrored = false) => {
     }
     case 'arch': {
       const rise = Math.min(120 + c * 1.1, room * 2) * flip;
-      return `M 120 ${CY + rise / 2} Q ${CX} ${CY - rise * 1.5} ${VIEW_W - 120} ${CY + rise / 2}`;
+      return `M 120 ${CY + rise / 2} Q ${CX} ${CY - rise * 1.5} ${viewWidth - 120} ${CY + rise / 2}`;
     }
     case 'line':
-      return `M -320 ${CY} L ${VIEW_W + 320} ${CY}`;
+      return `M -320 ${CY} L ${viewWidth + 320} ${CY}`;
     case 'wave':
     default: {
       const a = Math.min(c * 2.2, room * 2) * flip;
-      return `M -320 ${CY} Q -160 ${CY - a} 0 ${CY} T 320 ${CY} T 640 ${CY} T 960 ${CY} T 1280 ${CY} T ${VIEW_W + 320} ${CY}`;
+      let wave = `M -320 ${CY} Q -160 ${CY - a} 0 ${CY}`;
+      for (let x = 320; x - 320 < viewWidth + 320; x += 320) wave += ` T ${x} ${CY}`;
+      return wave;
     }
   }
 };
-
+ 
 const buildFade = edgeFade => {
   const width = Math.min(1, Math.max(0, edgeFade)) * 0.3;
   if (width <= 0) return [];
@@ -79,14 +85,14 @@ const buildFade = edgeFade => {
   }
   return stops;
 };
-
+ 
 const parseHex = value => {
   const match = /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(String(value || '').trim());
   if (!match) return null;
   const hex = match[1].length === 3 ? match[1].replace(/./g, ch => ch + ch) : match[1];
   return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16));
 };
-
+ 
 const tint = (color, amount) => {
   const rgb = parseHex(color);
   if (!rgb) return color;
@@ -98,7 +104,7 @@ const tint = (color, amount) => {
     )
     .join('')}`;
 };
-
+ 
 const inkOn = color => {
   const rgb = parseHex(color);
   if (!rgb) return '#ffffff';
@@ -108,8 +114,10 @@ const inkOn = color => {
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2 ? '#120f17' : '#ffffff';
 };
-
+ 
 const TextLoop = ({
+  viewWidth = 1200,
+  viewHeight = 200,
   text = 'React ✦ Bits',
   shape = 'wave',
   path,
@@ -138,6 +146,9 @@ const TextLoop = ({
   className = '',
   style = {}
 }) => {
+  const CX = viewWidth / 2;
+  const CY = viewHeight / 2;
+ 
   const rootRef = useRef(null);
   const svgRef = useRef(null);
   const pathRef = useRef(null);
@@ -148,9 +159,9 @@ const TextLoop = ({
   const crossHeadRef = useRef(null);
   const crossTailRef = useRef(null);
   const progressRef = useRef(0);
-
+ 
   const [metrics, setMetrics] = useState({ length: 0, reps: 1, crossLength: 0, crossReps: 1 });
-
+ 
   const rawId = useId();
   const pathId = `text-loop-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const crossId = `${pathId}-cross`;
@@ -158,17 +169,21 @@ const TextLoop = ({
   const maskId = `${pathId}-mask`;
   const shadowId = `${pathId}-shadow`;
   const underId = `${pathId}-under`;
-
+ 
   const custom = Boolean(path);
-  const d = useMemo(() => path || buildPath(shape, curviness, ribbonWidth), [path, shape, curviness, ribbonWidth]);
+  const d = useMemo(
+    () => path || buildPath(shape, curviness, ribbonWidth, viewWidth, viewHeight),
+    [path, shape, curviness, ribbonWidth, viewWidth, viewHeight]
+  );
   const crossD = useMemo(() => {
     if (!cross) return '';
     if (path) return path;
-    return buildPath(shape, curviness, ribbonWidth, shape === 'wave' || shape === 'arch' || shape === 'circle');
-  }, [cross, path, shape, curviness, ribbonWidth]);
+    const mirrored = shape === 'wave' || shape === 'arch' || shape === 'circle';
+    return buildPath(shape, curviness, ribbonWidth, viewWidth, viewHeight, mirrored);
+  }, [cross, path, shape, curviness, ribbonWidth, viewWidth, viewHeight]);
   const fade = useMemo(() => buildFade(edgeFade), [edgeFade]);
   const fill = color || (ribbon ? '#F2F9FF' : 'currentColor');
-
+ 
   const half = cross ? crossAngle / 2 : 0;
   const mainAngle = tilt + half;
   const crossAngleDeg = tilt - half;
@@ -177,25 +192,25 @@ const TextLoop = ({
   const crossTape = crossColor || tint(ribbonColor, 0.62);
   const crossFill = ribbon ? inkOn(crossTape) : crossColor || 'currentColor';
   const crossDim = !ribbon && !crossColor ? 0.45 : 1;
-
+ 
   const unit = useMemo(() => {
     const base = uppercase ? String(text).toUpperCase() : String(text);
     const gap = separator ? `\u00A0${separator}\u00A0` : '\u00A0\u00A0\u00A0';
     return `${base}${gap}`;
   }, [text, separator, uppercase]);
-
+ 
   const textStyle = useMemo(
     () => ({ fontSize: `${fontSize}px`, fontWeight, letterSpacing: `${letterSpacing}px` }),
     [fontSize, fontWeight, letterSpacing]
   );
-
+ 
   useIsomorphicLayoutEffect(() => {
     const pathEl = pathRef.current;
     const measureEl = measureRef.current;
     if (!pathEl || !measureEl) return undefined;
-
+ 
     let cancelled = false;
-
+ 
     const measure = () => {
       if (cancelled) return;
       let length = 0;
@@ -209,7 +224,7 @@ const TextLoop = ({
         return;
       }
       if (!length) return;
-
+ 
       const repsFor = total => (unitWidth > 0 ? Math.max(1, Math.round(total / unitWidth)) : 1);
       const next = { length, reps: repsFor(length), crossLength, crossReps: repsFor(crossLength) };
       setMetrics(prev =>
@@ -221,17 +236,17 @@ const TextLoop = ({
           : next
       );
     };
-
+ 
     measure();
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(measure).catch(() => {});
     }
-
+ 
     return () => {
       cancelled = true;
     };
   }, [d, crossD, unit, fontSize, fontWeight, letterSpacing]);
-
+ 
   useIsomorphicLayoutEffect(() => {
     const { length, crossLength } = metrics;
     const head = headRef.current;
@@ -239,11 +254,11 @@ const TextLoop = ({
     const root = rootRef.current;
     const svg = svgRef.current;
     if (!head || !tail || !root || !svg || !length) return undefined;
-
+ 
     const crossHead = crossHeadRef.current;
     const crossTail = crossTailRef.current;
     const crossPaths = cross && crossHead && crossTail && crossLength > 0 ? [crossHead, crossTail] : null;
-
+ 
     let travel = progressRef.current * length;
     const apply = () => {
       const offset = wrap(travel, length);
@@ -257,16 +272,16 @@ const TextLoop = ({
       }
     };
     apply();
-
+ 
     const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
     const sign = direction === 'reverse' ? -1 : 1;
     const base = reduced ? 0 : Math.max(0, speed) * sign;
     const hover = { scale: 1 };
     const angle = (mainAngle * Math.PI) / 180;
     const circular = !custom && shape === 'circle';
-    const radius = circleRadius(curviness, ribbonWidth);
+    const radius = circleRadius(curviness, ribbonWidth, viewHeight);
     const boosting = scrollBoost > 0 && !reduced;
-
+ 
     let fling = 0;
     let boost = 0;
     let scrollVelocity = 0;
@@ -281,7 +296,7 @@ const TextLoop = ({
     let velocity = 0;
     let center = { x: 0, y: 0 };
     let running = false;
-
+ 
     const tick = (_, deltaMs) => {
       if (dragging) return;
       const dt = Math.min(0.05, deltaMs / 1000);
@@ -296,7 +311,7 @@ const TextLoop = ({
       travel += v * dt;
       apply();
     };
-
+ 
     const start = () => {
       if (running || reduced) return;
       running = true;
@@ -307,7 +322,7 @@ const TextLoop = ({
       running = false;
       gsap.ticker.remove(tick);
     };
-
+ 
     const glide = hovered =>
       gsap.to(hover, {
         scale: hovered ? 0 : 1,
@@ -319,7 +334,7 @@ const TextLoop = ({
       if (event.pointerType !== 'touch') glide(true);
     };
     const onLeave = () => glide(false);
-
+ 
     const onDown = event => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       dragging = true;
@@ -331,7 +346,7 @@ const TextLoop = ({
       velocity = base * hover.scale + fling + boost;
       const rect = svg.getBoundingClientRect();
       center = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-      root.style.cursor = `url(${grabbing}) 0 0, auto`;
+      root.style.cursor = `url(${grabbingUrl}) 0 0, auto`;
     };
     const onMove = event => {
       if (!dragging || event.pointerId !== pointerId) return;
@@ -345,7 +360,7 @@ const TextLoop = ({
         if (turn < -Math.PI) turn += Math.PI * 2;
         delta = turn * radius;
       } else {
-        const scale = VIEW_W / (svg.getBoundingClientRect().width || VIEW_W);
+        const scale = viewWidth / (svg.getBoundingClientRect().width || viewWidth);
         delta = ((event.clientX - lastX) * Math.cos(angle) + (event.clientY - lastY) * Math.sin(angle)) * scale;
       }
       travel += delta;
@@ -365,7 +380,7 @@ const TextLoop = ({
       const release = performance.now() - lastT > 90 ? 0 : clamp(velocity, -MAX_FLING, MAX_FLING);
       fling = release - (base * hover.scale + boost);
     };
-
+ 
     const onScroll = event => {
       const source = event.target;
       const isPage = source === document || source === document.documentElement || source === document.body;
@@ -383,7 +398,7 @@ const TextLoop = ({
       scrollPos = pos;
       scrollAt = now;
     };
-
+ 
     if (pauseOnHover) {
       root.addEventListener('pointerenter', onEnter);
       root.addEventListener('pointerleave', onLeave);
@@ -395,7 +410,7 @@ const TextLoop = ({
       root.addEventListener('pointercancel', onUp);
     }
     if (boosting) window.addEventListener('scroll', onScroll, { capture: true, passive: true });
-
+ 
     const observer =
       typeof IntersectionObserver !== 'undefined'
         ? new IntersectionObserver(([entry]) => {
@@ -405,7 +420,7 @@ const TextLoop = ({
         : null;
     if (observer) observer.observe(root);
     else start();
-
+ 
     return () => {
       observer?.disconnect();
       stop();
@@ -431,9 +446,11 @@ const TextLoop = ({
     shape,
     mainAngle,
     curviness,
-    ribbonWidth
+    ribbonWidth,
+    viewWidth,
+    viewHeight
   ]);
-
+ 
   const loopText = unit.repeat(metrics.reps);
   const crossText = unit.repeat(metrics.crossReps);
   const fitLength = metrics.length || undefined;
@@ -450,7 +467,7 @@ const TextLoop = ({
       : { fill: ink, fillOpacity: opacity };
   const mainPaint = paint(fill, 1);
   const crossPaint = paint(crossFill, crossDim);
-
+ 
   return (
     <div
       ref={rootRef}
@@ -460,7 +477,7 @@ const TextLoop = ({
       <svg
         ref={svgRef}
         className="text-loop-svg"
-        viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+        viewBox={`0 0 ${viewWidth} ${viewHeight}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label={text}
@@ -474,18 +491,18 @@ const TextLoop = ({
             </linearGradient>
           )}
           {fade.length > 0 && (
-            <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={VIEW_W} height={VIEW_H}>
-              <rect width={VIEW_W} height={VIEW_H} fill={`url(#${fadeId})`} />
+            <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={viewWidth} height={viewHeight}>
+              <rect width={viewWidth} height={viewHeight} fill={`url(#${fadeId})`} />
             </mask>
           )}
           {cross && ribbon && (
             <filter
               id={shadowId}
               filterUnits="userSpaceOnUse"
-              x={-VIEW_W}
-              y={-VIEW_H}
-              width={VIEW_W * 3}
-              height={VIEW_H * 3}
+              x={-viewWidth}
+              y={-viewHeight}
+              width={viewWidth * 3}
+              height={viewHeight * 3}
             >
               <feGaussianBlur stdDeviation={Math.max(4, ribbonWidth * 0.11)} />
             </filter>
@@ -494,10 +511,10 @@ const TextLoop = ({
             <mask
               id={underId}
               maskUnits="userSpaceOnUse"
-              x={-VIEW_W}
-              y={-VIEW_H}
-              width={VIEW_W * 3}
-              height={VIEW_H * 3}
+              x={-viewWidth}
+              y={-viewHeight}
+              width={viewWidth * 3}
+              height={viewHeight * 3}
             >
               <g transform={crossTransform}>
                 <path
@@ -512,11 +529,11 @@ const TextLoop = ({
             </mask>
           )}
         </defs>
-
+ 
         <text ref={measureRef} className="text-loop-measure" style={textStyle} aria-hidden="true">
           {unit}
         </text>
-
+ 
         <g mask={fade.length > 0 ? `url(#${maskId})` : undefined}>
           {cross && (
             <g transform={crossTransform}>
@@ -530,7 +547,7 @@ const TextLoop = ({
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-
+ 
               <text
                 className="text-loop-text"
                 style={textStyle}
@@ -544,7 +561,7 @@ const TextLoop = ({
                   {crossText}
                 </textPath>
               </text>
-
+ 
               <text
                 className="text-loop-text"
                 style={textStyle}
@@ -560,7 +577,7 @@ const TextLoop = ({
               </text>
             </g>
           )}
-
+ 
           {cross && ribbon && (
             <g mask={`url(#${underId})`}>
               <g filter={`url(#${shadowId})`} transform={`translate(0 ${Math.max(4, ribbonWidth * 0.08)})`}>
@@ -578,7 +595,7 @@ const TextLoop = ({
               </g>
             </g>
           )}
-
+ 
           <g transform={`translate(${CX * (1 - 0.7)} ${CY * (1 - 0.7)}) scale(0.7) ${mainTransform || ''}`}>
             <path
               ref={pathRef}
@@ -590,7 +607,7 @@ const TextLoop = ({
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-
+ 
             <text
               className="text-loop-text"
               style={textStyle}
@@ -604,7 +621,7 @@ const TextLoop = ({
                 {loopText}
               </textPath>
             </text>
-
+ 
             <text
               className="text-loop-text"
               style={textStyle}
@@ -624,5 +641,5 @@ const TextLoop = ({
     </div>
   );
 };
-
+ 
 export default TextLoop;

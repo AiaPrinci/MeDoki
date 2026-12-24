@@ -30,6 +30,7 @@
 }
 .MeDoki_iner_title_container p {
     font-family: var(--font);
+    text-align: center;
 }
 
 .MeDoki_app_container {
@@ -102,7 +103,7 @@
     justify-content: center;
     align-items: center;
     padding: 20px 0px;
-    border-radius: 20px;
+    border-radius: 10px;
     font-family: var(--font);
     cursor: var(--pointer);
 }
@@ -311,4 +312,51 @@
 }
 .pain_label input[type='range'] {
     accent-color: var(--blue);
+}
+
+@media only screen and (max-width: 1290px) {
+    .MeDoki {
+        padding: 100px 20px;
+    }
+}
+
+@media only screen and (max-width: 769px) {
+    .MeDoki {
+        padding: 100px 10px;
+    }
+    .MeDoki_app_container {
+        padding: 10px;
+    }
+    .MeDoki_app_tabs_container {
+        gap: 5px;
+    }
+    .MeDoki_app_tab {
+        border-radius: 5px;
+        padding: 5px 0px;
+    }
+    .symptoms_grid {
+        gap: 10px;
+    }
+    .details_btns {
+        gap: 10px;
+    }
+}
+
+@media only screen and (max-width: 511px) {
+    .MeDoki_inner_title {
+        font-size: 32px;
+    }
+    .MeDoki_app_tab p {
+        font-size: 10px;
+    }
+    .symptoms_grid {
+        display: flex;
+        flex-direction: column;
+    }
+    .details_btns {
+        flex-direction: column;
+    }
+    .warningsigns_container {
+        gap: 10px;
+    }
 }
