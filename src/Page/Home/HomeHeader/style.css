@@ -115,4 +115,13 @@
     .home_title {
         font-size: 32px;
     }
+    .inner_home_input::placeholder {
+        font-size: 12px;
+    }
+    .inner_home_input {
+        font-size: 12px;
+    }
+    .inner_home_input_btn {
+        font-size: 12px;
+    }
 }
