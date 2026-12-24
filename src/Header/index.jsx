@@ -9,6 +9,7 @@ const Header = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(
         () => localStorage.getItem('isLoggedIn') === 'true'
     );
+    const [menuOpen, setMenuOpen] = useState(false);
 
     useEffect(() => {
         let lastScrollY = window.scrollY;
@@ -93,8 +94,20 @@ const Header = () => {
                             </Link>
                         </>
                     )}
+                    <div className='burger_menu' onClick={() => setMenuOpen((prev) => !prev)}>
+                        <div className={`burger_menu_line ${menuOpen ? 'open' : ''}`}></div>
+                        <div className={`burger_menu_mid_line ${menuOpen ? 'open' : ''}`}></div>
+                        <div className={`burger_menu_line ${menuOpen ? 'open' : ''}`}></div>
+                    </div>
                 </div>
             </div>
+            <ul className={`burger_menu_dropdown glass ${menuOpen ? '' : 'open'}`}>
+                {list.map((item) => (
+                    <Link to={item.link}>
+                        <li>{item.text}</li>
+                    </Link>
+                ))}
+            </ul>
         </header>
     );
 };

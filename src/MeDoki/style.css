@@ -309,3 +309,6 @@
     border-radius: 10px;
     cursor: var(--pointer);
 }
+.pain_label input[type='range'] {
+    accent-color: var(--blue);
+}
